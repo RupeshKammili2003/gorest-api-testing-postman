@@ -1,0 +1,1475 @@
+{
+  "info": {
+    "_postman_id": "f91fbb1a-3a54-4dd6-95d6-f07501febff0",
+    "name": "GoRest_JSON",
+    "description": "StartFragment\n\n# 📌 GoRest API Testing – Postman\n\n## 📖 Overview\n\nThis project contains a comprehensive **Postman collection** designed to perform **end-to-end API testing** on the GoRest public API.\n\nIt demonstrates real-world API testing practices by covering the **complete user lifecycle**, including both **full updates (PUT)** and **partial updates (PATCH)**.\n\nThe collection showcases how to:\n\n- Perform CRUD operations\n    \n- Handle dynamic test data\n    \n- Validate API responses using automated scripts\n    \n- Ensure data consistency across multiple requests\n    \n- Differentiate between PUT and PATCH operations\n    \n\n---\n\n## 🎯 Objectives\n\n- Validate REST API endpoints using Postman\n    \n- Implement robust automated test assertions\n    \n- Demonstrate real-world API testing workflow\n    \n- Showcase handling of dynamic and reusable test data\n    \n- Validate both full and partial update operations\n    \n- Ensure data integrity across chained requests\n    \n\n---\n\n## 🛠️ Tools & Technologies\n\n- **Postman** – API testing and automation tool\n    \n- **JavaScript** – For writing pre-request and test scripts\n    \n- **GoRest API** – Public REST API for testing\n    \n\n---\n\n## 🔗 API Under Test\n\n- Base URL: `{{base_URI}}`\n    \n- Resource: `/users`\n    \n\nThis API supports:\n\n- Retrieve users\n    \n- Create new users\n    \n- Update users (full & partial)\n    \n- Delete users\n    \n\n---\n\n## 🔐 Authentication\n\nThis collection uses **Bearer Token Authentication**.\n\n### Required Variable:\n\n- `Token` → GoRest API access token\n    \n\n### Setup:\n\n1. Generate token from GoRest\n    \n2. Token = your_token_here\n    \n\n---\n\n## 🔄 End-to-End Workflow\n\nThe collection follows a **sequential execution flow**, ensuring proper validation at each stage:\n\n---\n\n### 1️⃣ GET – Retrieve All Users\n\n- Fetches list of users\n    \n- Validates:\n    \n    - Status code (200)\n        \n    - Response type (array)\n        \n    - Pagination headers (`limit`, `page`, `total`, etc.)\n        \n    - Response size within limits\n        \n\n---\n\n### 2️⃣ POST – Create User\n\n- Creates a new user using dynamically generated data\n    \n- Stores values in collection variables:\n    \n    - `user_id`\n        \n    - `user_name`\n        \n    - `user_email`\n        \n    - `gender`\n        \n- Validates:\n    \n    - Status code (201 Created)\n        \n    - Response headers\n        \n    - Data creation success\n        \n\n---\n\n### 3️⃣ GET – Retrieve Created User\n\n- Fetches user using `user_id`\n    \n- Validates:\n    \n    - Returned data matches created data\n        \n    - JSON schema validation\n        \n    - Field-level accuracy\n        \n\n---\n\n### 4️⃣ PUT – Update User (Full Update)\n\n- Updates entire user object (name, email, gender, status)\n    \n- Validates:\n    \n    - Status code (200 OK)\n        \n    - All fields are updated correctly\n        \n    - Response size constraints\n        \n    - Data consistency\n        \n\n---\n\n### 5️⃣ PATCH – Update User (Partial Update)\n\n- Updates only specific field(s) (e.g., `gender`)\n    \n- Demonstrates partial update capability\n    \n- Validates:\n    \n    - Status code (200 OK)\n        \n    - Only targeted field is updated\n        \n    - Other fields remain unchanged\n        \n    - Data integrity is maintained\n        \n\n---\n\n### 6️⃣ DELETE – Remove User\n\n- Deletes the created user\n    \n- Validates:\n    \n    - Status code (204 No Content)\n        \n- Cleans up collection variables\n    \n\n---\n\n### 7️⃣ GET – Verify Deletion\n\n- Attempts to fetch deleted user\n    \n- Validates:\n    \n    - Status code (404 Not Found)\n        \n    - Proper error message returned\n        \n\n---\n\n## 🔄 Dynamic Data Handling\n\n- Test data is generated dynamically using JavaScript\n    \n- Stored in **collection variables**\n    \n- Reused across requests to maintain continuity\n    \n\n### Examples:\n\n- `user_email`\n    \n- `user_id`\n    \n- `user_name`\n    \n- `gender`\n    \n\n---\n\n## ✅ Validations Implemented\n\n- Status code validation\n    \n- Response body validation\n    \n- Header validation\n    \n- JSON schema validation\n    \n- Response time validation (< 2000 ms)\n    \n- Pagination validation\n    \n- Data consistency checks across requests\n    \n- Partial vs full update validation (PATCH vs PUT)\n    \n\n---\n\n## 📊 Collection-Level Validation\n\n- Global response time check for all requests\n    \n- Ensures performance consistency\n    \n\n---\n\n## ⚙️ Variables Used\n\n| Variable Name | Description |\n| --- | --- |\n| base_URI | API base URL |\n| Token | Authentication token |\n| user_id | Created user ID |\n| user_name | Generated user name |\n| user_email | Generated email |\n| gender | Generated gender |\n\n---\n\n## ▶️ How to Run the Collection\n\n### Using Postman:\n\n1. Import the collection JSON file\n    \n2. Configure variables:\n    \n    - `base_URI`\n        \n    - `Token`\n        \n3. Run using **Collection Runner**\n    \n\n---\n\n### Using Newman (CLI):\n\n``` bash\nnewman run GoRest_JSON.postman_collection.json\n\n ```\n\n---\n\n## 🚀 Key Highlights\n\n- Complete end-to-end API lifecycle testing\n    \n- Covers both PUT and PATCH operations\n    \n- Dynamic and reusable test data handling\n    \n- Strong assertion coverage\n    \n- Clean and structured test flow\n    \n- Real-world API testing practices\n    \n\n---\n\n## 📌 Future Enhancements\n\n- Add negative test scenarios (invalid inputs, edge cases)\n    \n- Integrate with CI/CD (GitHub Actions)\n    \n- Add environment-based configurations\n    \n- Enhance schema validations with stricter rules\n    \n- Add reporting (Newman HTML reports)\n    \n\n---\n\n## 👨‍💻 Author\n\nThis project is created as part of API Testing practice and portfolio showcase.\n\n---\n\nStartFragment\n\n## 📌 Additional Notes\n\n### 🔧 Fields Marked for Improvement\n\nSome sections and fields in this collection are intentionally marked with **(3)** to indicate areas planned for further enhancement.\n\nThese may include:\n\n- Additional validations\n    \n- More detailed schema checks\n    \n- Enhanced negative test scenarios\n    \n- Improved data handling strategies\n    \n\nThis approach reflects an **iterative development mindset**, where the collection is continuously improved based on learning and best practices.\n\n---\n\n### 🌐 Published Documentation\n\nThe complete API collection documentation is also available via Postman’s public workspace:\n\n🔗 **Postman Published URL:**  \n👉 [https://documenter.getpostman.com/view/43083326/2sBXiqFpFY](https://documenter.getpostman.com/view/43083326/2sBXiqFpFY)\n\nThis published version provides:\n\n- Easy-to-navigate request structure\n    \n- Example requests and responses\n    \n- Quick access for reviewers and recruiters\n    \n\n---\n\n### 🚀 Continuous Improvement\n\nThis project is actively maintained and will be enhanced further with:\n\n- Advanced validations\n    \n- CI/CD integration using Newman\n    \n- Improved reporting and documentation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43083326"
+  },
+  "item": [
+    {
+      "name": "Get_All_Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"GET /users - Status code should be 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Response body should be an array\", ()=>{",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"GET /users - Response array should contain more than one user\", () => {",
+              "    pm.expect(pm.response.json().length).to.be.greaterThan(1);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Header x-pagination-limit should be present with a positive value\", ()=>{",
+              "    pm.response.to.have.header(\"x-pagination-limit\");",
+              "    const limit = parseInt(pm.response.headers.get(\"x-pagination-limit\"));",
+              "    pm.expect(limit).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Header x-pagination-page should be present with a positive value\", ()=>{",
+              "    pm.response.to.have.header(\"x-pagination-page\");",
+              "    const s = parseInt(pm.response.headers.get(\"x-pagination-page\"));",
+              "    pm.expect(s).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Header x-pagination-pages should be present with a positive value\", ()=>{",
+              "    pm.response.to.have.header(\"x-pagination-pages\");",
+              "    const noOfPages=parseInt(pm.response.headers.get(\"x-pagination-pages\"));",
+              "    pm.expect(noOfPages).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Header x-pagination-total should be present with a positive value\", ()=>{",
+              "    pm.response.to.have.header(\"x-pagination-total\");",
+              "    const total = parseInt(pm.response.headers.get(\"x-pagination-total\"));",
+              "    pm.expect(total).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"GET /users - Response array length should not exceed x-pagination-limit\", ()=>{",
+              "   const limit =  parseInt(pm.response.headers.get(\"x-pagination-limit\"));",
+              "   pm.expect(pm.response.json().length).to.be.most(limit);",
+              "});",
+              "",
+              "pm.collectionVariables.set(\"total_user\", pm.response.headers.get(\"x-pagination-total\"));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": " application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_URI}}/users",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": " application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_URI}}/users",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:43:53 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "max-age=0, private, must-revalidate"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"bd020e75619bf43aaed7840f01a3d760\""
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-links-current",
+              "value": "https://gorest.co.in/public/v2/users?page=1"
+            },
+            {
+              "key": "x-links-next",
+              "value": "https://gorest.co.in/public/v2/users?page=2"
+            },
+            {
+              "key": "x-links-previous",
+              "value": ""
+            },
+            {
+              "key": "x-pagination-limit",
+              "value": "10"
+            },
+            {
+              "key": "x-pagination-page",
+              "value": "1"
+            },
+            {
+              "key": "x-pagination-pages",
+              "value": "299"
+            },
+            {
+              "key": "x-pagination-total",
+              "value": "2985"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "83"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "386f29f9-564f-4592-a8ae-0b152fa73c43"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.078938"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=B2NCCSF4QYSmousWrGot9weX%2FDfd3NUAjEwHx5RPE4XPH%2B4m7qZS5MZo8iAVyAXsWQFtqbz%2Bn6OSpUwwmyxIRhRhKhPKsLT7yMLcFwR4eX%2FexlzftKUPbFMSLalicWc%3D\"}]}"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e82410c0cde2cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"id\": 8426873,\n        \"name\": \"13eirb9r7j\",\n        \"email\": \"91jts0fxsil@gmail.com\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n    },\n    {\n        \"id\": 8426508,\n        \"name\": \"Menka Kakkar\",\n        \"email\": \"kakkar_menka@schaden-schroeder.test\",\n        \"gender\": \"female\",\n        \"status\": \"inactive\"\n    },\n    {\n        \"id\": 8426507,\n        \"name\": \"Vishwamitra Varman\",\n        \"email\": \"varman_vishwamitra@stehr.test\",\n        \"gender\": \"female\",\n        \"status\": \"inactive\"\n    },\n    {\n        \"id\": 8426506,\n        \"name\": \"Lakshmi Gandhi\",\n        \"email\": \"gandhi_lakshmi@hagenes-miller.test\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n    },\n    {\n        \"id\": 8426505,\n        \"name\": \"Hiranmaya Verma\",\n        \"email\": \"verma_hiranmaya@quigley-brown.example\",\n        \"gender\": \"male\",\n        \"status\": \"inactive\"\n    },\n    {\n        \"id\": 8426503,\n        \"name\": \"Tarun Bhattathiri\",\n        \"email\": \"tarun_bhattathiri@waters.test\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n    },\n    {\n        \"id\": 8426502,\n        \"name\": \"Subhashini Guha\",\n        \"email\": \"subhashini_guha@reichel-tromp.test\",\n        \"gender\": \"female\",\n        \"status\": \"inactive\"\n    },\n    {\n        \"id\": 8426499,\n        \"name\": \"Sen. Deepan Mehra\",\n        \"email\": \"deepan_mehra_sen@rolfson.example\",\n        \"gender\": \"female\",\n        \"status\": \"inactive\"\n    },\n    {\n        \"id\": 8426498,\n        \"name\": \"Msgr. Ekdant Chattopadhyay\",\n        \"email\": \"chattopadhyay_ekdant_msgr@gislason-toy.test\",\n        \"gender\": \"male\",\n        \"status\": \"active\"\n    },\n    {\n        \"id\": 8426497,\n        \"name\": \"Aasha Pandey\",\n        \"email\": \"aasha_pandey@goyette.example\",\n        \"gender\": \"female\",\n        \"status\": \"active\"\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Create_User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var name = Math.random().toString(36).substr(2);",
+              "var gender = Math.random() < 0.5 ? \"male\" : \"female\";",
+              "var email = Math.random().toString(36).substr(2) + \"@gmail.com\";",
+              "",
+              "pm.collectionVariables.set(\"user_name\", name);",
+              "pm.collectionVariables.set(\"gender\", gender);",
+              "pm.collectionVariables.set(\"user_email\", email);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var responseBody = pm.response.json();",
+              "",
+              "pm.collectionVariables.set(\"user_id\", responseBody.id);",
+              "",
+              "//Assertions.",
+              "",
+              "pm.test(\"POST /users - Status code should be 201 Created\", ()=>{",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"POST /users - Status message should be Created\", function(){",
+              "    pm.response.to.have.status(\"Created\");",
+              "});",
+              "",
+              "pm.test(\"POST /users - Content-Type header should be application/json\", ()=>{",
+              "    pm.expect(pm.response.headers.get(\"content-type\")).to.be.eql(\"application/json; charset=utf-8\");",
+              "})",
+              "",
+              "pm.test(\"POST /users - Content-Length header should be present\", function(){",
+              "    pm.response.to.have.header(\"content-length\");",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"{{user_name}}\", \n  \"gender\":\"{{gender}}\", \n  \"email\":\"{{user_email}}\", \n  \"status\":\"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_URI}}/users",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"{{user_name}}\", \n  \"gender\":\"{{gender}}\", \n  \"email\":\"{{user_email}}\", \n  \"status\":\"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URI}}/users",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 201
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:44:36 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "100"
+            },
+            {
+              "key": "location",
+              "value": "https://gorest.co.in/public/v2/users/8426904"
+            },
+            {
+              "key": "cache-control",
+              "value": "max-age=0, private, must-revalidate"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"316191ea29c27eb0cb3b14e7d006468a\""
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "46cebfb0-df04-4fe5-accc-c99097a67c46"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.081369"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cHLxeBSWQl%2F0qUQwWWh3kCNgTygbesiFttom%2B9GQQ%2By7ygeRQY0hyM9Rn84pTOFwZ%2BSXtMx3BRirme6cQunQcDAAN0m6kSZIgi%2B5j2lwR4asGRHc7tfgVdV2KHiqVsk%3D\"}]}"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e82421a4e102cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 8426904,\n    \"name\": \"enzlsnz71zc\",\n    \"email\": \"l0zluil30e@gmail.com\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get_User_Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"GET /users/:id - Status code should be 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"GET /users/:id - Status message should be OK\", function () {",
+              "    pm.response.to.have.status(\"OK\");",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"GET /users/:id - Response data should match the created user details\", ()=>{",
+              "",
+              "    pm.expect(response.id).to.eql(pm.collectionVariables.get(\"user_id\"));",
+              "    pm.expect(response.name).to.eql(pm.collectionVariables.get(\"user_name\"));",
+              "    pm.expect(response.email).to.eql(pm.collectionVariables.get(\"user_email\"));",
+              "    pm.expect(response.gender).to.eql(pm.collectionVariables.get(\"gender\"));",
+              "",
+              "});",
+              "",
+              "//schema validation",
+              "const schema = {",
+              "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+              "  \"title\": \"Generated schema for Root\",",
+              "  \"type\": \"object\",",
+              "  \"properties\": {",
+              "    \"id\": {",
+              "      \"type\": \"number\"",
+              "    },",
+              "    \"name\": {",
+              "      \"type\": \"string\"",
+              "    },",
+              "    \"email\": {",
+              "      \"type\": \"string\"",
+              "    },",
+              "    \"gender\": {",
+              "      \"type\": \"string\"",
+              "    },",
+              "    \"status\": {",
+              "      \"type\": \"string\"",
+              "    }",
+              "  },",
+              "  \"required\": [",
+              "    \"id\",",
+              "    \"name\",",
+              "    \"email\",",
+              "    \"gender\",",
+              "    \"status\"",
+              "  ]",
+              "};",
+              "",
+              "pm.test(\"GET /users/:id - Response body should match the expected JSON schema\", ()=>{",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": " application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_URI}}/users/{{user_id}}",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": " application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_URI}}/users/{{user_id}}",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:44:51 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "max-age=0, private, must-revalidate"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"316191ea29c27eb0cb3b14e7d006468a\""
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "142ab1f5-94fe-4da2-ad03-5c0089516ad5"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.052848"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2F6%2BIScINyl8G0NlDlBWE%2B67ZpxDHvOr52VGMBWZ9xBNmZ7IHG%2B0cMcGl%2Fg%2BTnES4rmg0l4VS0BPAtd6bAwTLUXukW9drVw6z0eCmo7njBaAg0N9pmD%2FmsdQNpr%2BMFzI%3D\"}]}"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e824273fe182cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": 8426904,\n    \"name\": \"enzlsnz71zc\",\n    \"email\": \"l0zluil30e@gmail.com\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update_User_Email_And_Name",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var email = Math.random().toString(36).substr(2) + \"@gmail.com\";\r",
+              "var name = Math.random().toString(36).substr(2);\r",
+              "pm.collectionVariables.set(\"user_email\", email);\r",
+              "pm.collectionVariables.set(\"user_name\", name);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"PUT /users/:id - Status code should be 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"PUT /users/:id - Status message should be OK\", ()=>{",
+              "    pm.response.to.have.status(\"OK\");",
+              "});",
+              "",
+              "pm.test(\"PUT /users/:id - Response size should be below 2KB\", ()=>{",
+              "    pm.expect(pm.response.responseSize).to.be.below(2048);",
+              "});",
+              "",
+              "pm.test(\"PUT /users/:id - Updated email should match the sent value\", ()=>{",
+              "    pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get(\"user_email\"));",
+              "});",
+              "",
+              "pm.test(\"PUT /users/:id - Updated name should match the sent value\", ()=>{",
+              "    pm.expect(pm.response.json().name).to.eql(pm.collectionVariables.get(\"user_name\"));",
+              "});",
+              "",
+              "pm.test(\"PUT /users/:id - User ID in response should match the expected user ID\", function(){",
+              "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"user_id\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\":\"{{user_name}}\", \r\n  \"gender\":\"{{gender}}\", \r\n  \"email\":\"{{user_email}}\", \r\n  \"status\":\"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_URI}}/users/{{user_id}}",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\":\"{{user_name}}\", \r\n  \"gender\":\"{{gender}}\", \r\n  \"email\":\"{{user_email}}\", \r\n  \"status\":\"active\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URI}}/users/{{user_id}}",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:45:06 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "max-age=0, private, must-revalidate"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"e14f6e24c0fa0612ca96119816f26d32\""
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "cbf563e5-6714-46c5-9711-acc9cd76bf02"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.090585"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QYz84Cf3T8Rs8VpzxxisKZ0r%2BNIW%2FpShUeG2AbODOjWY5rn3r4%2F8uq7X2ipuCnprdfAH3kzGJV0a9rOiXT0a%2BJZNPY507XoBN5qJrBthdoETzpXvl1tLTPlI3p%2BKO6o%3D\"}]}"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e8242d1ded62cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"email\": \"32rzarpsulm@gmail.com\",\n    \"name\": \"21e18t1cyz5\",\n    \"gender\": \"male\",\n    \"status\": \"active\",\n    \"id\": 8426904\n}"
+        }
+      ]
+    },
+    {
+      "name": "Partial_Update",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var gender = \"female\";\r",
+              "pm.collectionVariables.set(\"gender\", gender);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"PATCH /users/:id - Status code should be 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"PATCH /users/:id - Status message should be OK\", ()=>{",
+              "    pm.response.to.have.status(\"OK\");",
+              "});",
+              "",
+              "pm.test(\"PATCH /users/:id - Gender field should be updated to the sent value\", ()=>{",
+              "    pm.expect(pm.response.json().gender).to.eql(pm.collectionVariables.get(\"gender\"));",
+              "});",
+              "",
+              "pm.test(\"PATCH /users/:id - Non-updated fields (name, email) should remain unchanged\", () => {",
+              "    pm.expect(pm.response.json().name).to.eql(pm.collectionVariables.get(\"user_name\"));",
+              "    pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get(\"user_email\"));",
+              "});",
+              "",
+              "pm.test(\"PATCH /users/:id - User ID in response should match the expected user ID\", function(){",
+              "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"user_id\"));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"gender\":\"{{gender}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_URI}}/users/{{user_id}}",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"gender\":\"{{gender}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URI}}/users/{{user_id}}",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:45:20 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "cache-control",
+              "value": "max-age=0, private, must-revalidate"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"0f681f8ea16351d17b40fe8bea18fca6\""
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "da51f30e-2b8e-4b0b-bd1f-35bc4bd14977"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.084164"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2FnZx8cyLDMHF4hq6RMmWcUy0RcVj7fb22BipvOGtKyj1lyubWYyWQ89hTFRCZKxQTjVTMmpOtpj5KZU0Z0qszmN4Rqs%2FUPnvubPOTjlE8bDBpR0BLwygTmViXsMrX0Y%3D\"}]}"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e82432879a42cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"gender\": \"female\",\n    \"id\": 8426904,\n    \"name\": \"21e18t1cyz5\",\n    \"email\": \"32rzarpsulm@gmail.com\",\n    \"status\": \"active\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete_User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"DELETE /users/:id - Status code should be 204\", function () {",
+              "    pm.expect(pm.response.code).to.be.eql(204);",
+              "})",
+              "",
+              "pm.test(\"DELETE /users/:id - Status message should be No Content\", function () {",
+              "    pm.expect(pm.response.status).to.be.eql(\"No Content\");",
+              "})",
+              "",
+              "//unsetting the variables",
+              "pm.collectionVariables.unset(\"user_email\");",
+              "pm.collectionVariables.unset(\"gender\");",
+              "pm.collectionVariables.unset(\"user_name\");",
+              "pm.collectionVariables.unset(\"total_user\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_URI}}/users/{{user_id}}",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_URI}}/users/{{user_id}}",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 204
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:45:35 GMT"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache"
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "5c543d6f-4128-483a-a175-92d732e1451a"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.104845"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ns0jjSKe%2FqLMTF9WOhAb6XyIOAKTN4sxiE33l7qLCdSTnO5QUGEfy%2FHQr4j9Fond76QVAQLINVoMqKSrlbOHiKddyxEgWd0bMn8AYipSWzKolgwNWzrm1CQHEpdVCQA%3D\"}]}"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e8243854aaf2cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "Verify_User_Deleted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"GET /users/:id (after delete) - Status code should be 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"GET /users/:id (after delete) - Response message should be 'Resource not found'\", ()=>{",
+              "    pm.expect(pm.response.json().message).to.eql(\"Resource not found\")",
+              "})",
+              "",
+              "pm.collectionVariables.unset(\"user_id\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_URI}}/users/{{user_id}}",
+          "host": [
+            "{{base_URI}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_URI}}/users/{{user_id}}",
+              "host": [
+                "{{base_URI}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 404
+            },
+            {
+              "key": "date",
+              "value": "Mon, 06 Apr 2026 16:45:51 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "32"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache"
+            },
+            {
+              "key": "feature-policy",
+              "value": "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "vary",
+              "value": "Origin"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "90"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "89"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1"
+            },
+            {
+              "key": "x-request-id",
+              "value": "bbdf80a2-9ed4-4a64-bde7-5daa564ebb80"
+            },
+            {
+              "key": "x-runtime",
+              "value": "0.053614"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zHEgdQzgR4FJRRBl2824WQ2RCMfSo%2BPpwI9qdQM9KYeSIC5Kf22HP60h0bt76%2F%2BtkE9n09atY4Y4aR2IPgHRhEySbx9DTayjRPpLohgPbtBUczgdXwLT4kl0dys1AX8%3D\"}]}"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "9e8243ea2f882cea-HYD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Resource not found\"\n}"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{Token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Response time should be under 2000ms\", () => {",
+          "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_URI",
+      "value": ""
+    },
+    {
+      "key": "Token",
+      "value": ""
+    }
+  ]
+}
